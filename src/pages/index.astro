@@ -1,0 +1,22 @@
+---
+import Main from '@/components/Main.astro';
+import Layout from '@/layouts/Layout.astro';
+import { baseUrl } from '@/utils/functions';
+const videoSrc = baseUrl('/assets/video.mp4');
+const perfilSrc = baseUrl('/assets/p3rfil.avif');
+const data = {
+  username: 'Kakashi Hatake',
+  profession: 'Professional Ninja',
+  posts: 77,
+  followers: 120,
+  following: 47,
+  message: 'Hello!',
+  videoSrc,
+  perfilSrc
+};
+
+---
+
+<Layout>
+  <Main userData={data}/>
+</Layout>

@@ -1,0 +1,136 @@
+---
+import { baseUrl } from '@/utils/functions';
+const videoSrc = baseUrl('/assets/video.mp4');
+const perfilSrc = baseUrl('/assets/p3rfil.avif');
+const data = {
+  username: 'Kakashi Hatake',
+  profession: 'Professional Ninja',
+  posts: 77,
+  followers: 120,
+  following: 47,
+  message: 'Nice!',
+  videoSrc,
+  perfilSrc
+};
+
+interface Props {
+  userData?: typeof data;
+}
+
+const { userData = data } = Astro.props;
+---
+
+<section class='am-container'>
+  <video class='am-header' src={userData.videoSrc} loop muted autoplay></video>
+  <article class='am-content'>
+    <h2 class='am-h2'>{userData.username}</h2>
+    <p class='am-paragraph'>{userData.profession}</p>
+    <aside class='aside-center'>
+      <nav class='col'>
+        <h5>Posts</h5>
+        <h4>{userData.posts}</h4>
+      </nav>
+      <nav class='col'>
+        <h5>Followers</h5>
+        <h4>{userData.followers}</h4>
+      </nav>
+      <nav class='col'>
+        <h5>Following</h5>
+        <h4>{userData.following}</h4>
+      </nav>
+    </aside>
+    <button class='button-follow'>{userData.message}</button>
+  </article>
+
+  <img src={userData.perfilSrc} class='perfil' />
+</section>
+
+<style>
+  .am-container {
+    width: 500px;
+    height: 650px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    .am-header {
+      height: 45%;
+      position: relative;
+    }
+
+    .am-content {
+      --white: #e9e9e9;
+      height: 40%;
+      width: 90%;
+      position: relative;
+      background-color: var(--white);
+      border-radius: 18px;
+
+      .am-h2 {
+        font-size: 32px;
+      }
+
+      .am-h2,
+      .am-paragraph {
+        width: 100%;
+        text-align: right;
+        padding: 16px;
+        padding-right: 28px;
+      }
+
+      .am-paragraph {
+        font-size: 16px;
+        color: rgb(250, 53, 53);
+        padding-block: 0;
+      }
+
+      .aside-center {
+        display: flex;
+        width: 40%;
+        gap: 15px;
+        padding-left: 110px;
+        margin-top: 40px;
+
+        .col {
+          display: flex;
+          flex-direction: column;
+          place-content: center;
+          text-align: center;
+          gap: 5px;
+          font-size: 24px;
+
+          &:nth-child(1),
+          &:nth-child(2) {
+            border-right: 1px solid black;
+            padding-right: 18px;
+          }
+        }
+      }
+    }
+
+    .perfil {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      transform: translate(-50%, -50%);
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      border: 18px solid var(--bg-color);
+    }
+
+    .button-follow {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -8%;
+      background-color: #09f;
+      padding: 16px 42px;
+      font-size: 18px;
+      border-radius: 999px;
+      border: 3px solid var(--bg-color);
+      font-weight: 900;
+      outline: 8px solid var(--white);
+    }
+  }
+</style>
